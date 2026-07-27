@@ -1,0 +1,7 @@
+{
+  "_comment": "Run `python gen_wallets.py` to create your own wallets.json (gitignored). These keys are throwaway EOAs with zero funds on any network -- never fund them, never reuse them.",
+  "merchant_address": "0x0000000000000000000000000000000000dEaD",
+  "merchant_key": "0x0000000000000000000000000000000000000000000000000000000000dead",
+  "agent_address": "0x0000000000000000000000000000000000dEaD",
+  "agent_key": "0x0000000000000000000000000000000000000000000000000000000000dead"
+}
