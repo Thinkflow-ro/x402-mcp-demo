@@ -41,9 +41,31 @@ facilitator checks it against the real Base Sepolia chain state. It comes back:
 ```
 
 That string is the facilitator's real error code, not a guess — it is what you get when the
-protocol works exactly as designed and the payer simply doesn't have the money. Fund the
-`agent_address` with Base Sepolia testnet USDC (any faucet) to see round 2 return `200` with
-a `payment-response` settlement receipt instead.
+protocol works exactly as designed and the payer simply doesn't have the money.
+
+**Round 3 — funded, settled for real.** The `agent_address` was funded with 20 testnet USDC
+from [Circle's public faucet](https://faucet.circle.com), then `client_probe.py` was run
+again against the same server. This time round 2 comes back `200`:
+
+```json
+{
+  "url": "https://example.com/mcp",
+  "recommendation": "expose as a priced x402 tool at $0.01/call",
+  "paid": true
+}
+```
+
+with a `payment-response` header that decodes to:
+
+```json
+{ "success": true, "payer": "0x3214cB6C...E0E9", "transaction": "0x9530b663...0dd86", "network": "eip155:84532" }
+```
+
+That transaction hash is real and independently verifiable —
+[view it on Base Sepolia Blockscout](https://base-sepolia.blockscout.com/tx/0x9530b6634adabf59dd8234e993d2bb9cba1c30703f359f9b1d5d9fc42108dd86):
+status `ok`, sent to the USDC contract, method `transferWithAuthorization` — the exact
+EIP-3009 gasless-transfer pattern the payer signed. Anyone can check this without trusting
+this README.
 
 ## Why the manual round trip in `client_probe.py`
 
