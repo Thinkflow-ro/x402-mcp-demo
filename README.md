@@ -1,4 +1,4 @@
-# x402 MCP tool demo — a real 402, a real rejection, zero funds at risk
+# x402 MCP tool demo — a real 402, a real rejection, and a real settlement
 
 A minimal demo of the [x402 payment protocol](https://x402.org) protecting an MCP-style
 tool endpoint, run against the real `x402==2.16.0` Python package and its default public
@@ -16,7 +16,7 @@ Hour](https://thinkflow.ro/blog/mcp-x402-monetization)*.
 | `server.py` | FastAPI endpoint (`POST /mcp/tools/vendor_audit`) gated by `x402ResourceServer` + the EVM `exact` scheme, priced at $0.01 USDC on Base Sepolia |
 | `gen_wallets.py` | Generates two throwaway EOAs — a receiving address and a paying address. **Zero funds, testnet only, never reuse these keys.** |
 | `client_probe.py` | Acts as the paying agent: gets the real 402, signs a real payment payload with the zero-balance account, and shows the facilitator's real rejection |
-| `captured_responses/` | The two response bodies this produced, verbatim |
+| `captured_responses/` | The three response bodies this produced, verbatim — the 402 demand, the insufficient-balance rejection, and the settled 200 |
 
 ## Run it
 
